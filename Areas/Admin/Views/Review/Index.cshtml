@@ -1,0 +1,61 @@
+﻿@using ProniaTask.Models
+﻿
+
+@model List<Review>
+<div>
+    <a asp-controller="Review" asp-action="Create" class="btn btn-primary">Add Review</a>
+    <hr />
+    <table class="table table-bordered border-primary">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Comment</th>
+                <th scope="col">Product Name</th>
+                <th scope="col">Deleted Status</th>
+                <th colspan="2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Review review in Model)
+            {
+                <tr>
+                    <th scope="row">@review.Id</th>
+                    <td>@review.Comment</td>
+                    <td> <a asp-area=null asp-controller="Home" asp-action="Details" asp-route-id="@review.Product.Id">@review.Product.Name</a>
+                    </td>
+                    @{
+                        if (review.IsDeleted == false)
+                        {
+                            <td class="text-success">Silinmeyib</td>
+                        }
+                        else
+                        {
+                            <td class="text-danger">Silinib</td>
+                        }
+                    }
+                    <td>
+                        <a asp-controller="Review" asp-action="Update" asp-route-id="@review.Id" class="btn btn-warning">Update</a>
+                    </td>
+                    <td>
+
+                        @{
+                            if (review.IsDeleted == false)
+                            {
+                                <form asp-controller="Review" asp-action="Delete" asp-route-id="@review.Id" method="post">
+                                    <button class="btn btn-danger">Delete</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-controller="Review" asp-action="Restore" asp-route-id="@review.Id" method="post">
+                                    <button class="btn btn-success">Restore</button>
+                                </form>
+                            }
+                        }
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

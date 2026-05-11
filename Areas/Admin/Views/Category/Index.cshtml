@@ -1,0 +1,62 @@
+﻿@using ProniaTask.Models
+﻿
+
+@model List<Category>
+<div>
+    <a asp-controller="Category" asp-action="Create" class="btn btn-primary">Add Category</a>
+    <hr />
+    <table class="table table-bordered border-primary">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Product Name</th>
+                <th scope="col">Deleted Status</th>
+                <th colspan="2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Category category in Model)
+            {
+                <tr>
+                    <th scope="row">@category.Id</th>
+                    <td>@category.Name</td>
+                    <td>
+                        <a asp-area=null asp-controller="Home" asp-action="Details" asp-route-id="@category.Products.FirstOrDefault()?.Id">@category.Products.FirstOrDefault()?.Name</a>
+                    </td>
+                    @{
+                        if (category.IsDeleted == false)
+                        {
+                            <td class="text-success">Silinmeyib</td>
+                        }
+                        else
+                        {
+                            <td class="text-danger">Silinib</td>
+                        }
+                    }
+                    <td>
+                        <a asp-controller="Category" asp-action="Update" asp-route-id="@category.Id" class="btn btn-warning">Update</a>
+                    </td>
+                    <td>
+
+                        @{
+                            if (category.IsDeleted == false)
+                            {
+                                <form asp-controller="Category" asp-action="Delete" asp-route-id="@category.Id" method="post">
+                                    <button class="btn btn-danger">Delete</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-controller="Category" asp-action="Restore" asp-route-id="@category.Id" method="post">
+                                    <button class="btn btn-success">Restore</button>
+                                </form>
+                            }
+                        }
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

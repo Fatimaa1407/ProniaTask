@@ -1,0 +1,63 @@
+﻿@using ProniaTask.Models
+﻿
+
+@model List<Tag>
+<div>
+    <a asp-controller="Tag" asp-action="Create" class="btn btn-primary">Add Tag</a>
+    <hr />
+    <table class="table table-bordered border-primary">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Product Name</th>
+                <th scope="col">Deleted Status</th>
+                <th colspan="2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Tag tag in Model)
+            {
+                <tr>
+                    <th scope="row">@tag.Id</th>
+                    <td>@tag.Name</td>
+                    <td>
+                        <a asp-area=null asp-controller="Home" asp-action="Details" asp-route-id="@tag.Products.FirstOrDefault()?.Id">@tag.Products.FirstOrDefault()?.Name</a>
+                    </td>
+                    @{
+                        if (tag.IsDeleted == false)
+                        {
+                            <td class="text-success">Silinmeyib</td>
+                        }
+                        else
+                        {
+                            <td class="text-danger">Silinib</td>
+                        }
+                    }
+                    <td>
+                        <a asp-controller="Tag" asp-action="Update" asp-route-id="@tag.Id" class="btn btn-warning">Update</a>
+                    </td>
+                    <td>
+
+                        @{
+                            if (tag.IsDeleted == false)
+                            {
+                                <form asp-controller="Tag" asp-action="Delete" asp-route-id="@tag.Id" method="post">
+                                    <button class="btn btn-danger">Delete</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-controller="Tag" asp-action="Restore" asp-route-id="@tag.Id" method="post">
+                                    <button class="btn btn-success">Restore</button>
+                                </form>
+                            }
+                        }
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

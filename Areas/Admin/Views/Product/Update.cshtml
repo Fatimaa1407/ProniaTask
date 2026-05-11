@@ -1,0 +1,46 @@
+﻿@using ProniaTask.Areas.Admin.ViewModels
+@using ProniaTask.Areas.Admin.ViewModels.Product
+@using ProniaTask.Models
+@model UpdateProductVM
+<div>
+    <h1 class="text-primary">UpdateProduct</h1>
+    <form asp-controller="Product" asp-action="Update" method="post">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" asp-for="Name">
+            <span class="text-danger" asp-validation-for="Name"></span>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <input type="text" class="form-control" id="description" asp-for="Description">
+            <span class="text-danger" asp-validation-for="Description"></span>
+        </div>
+        <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" class="form-control" id="price" asp-for="Price">
+            <span class="text-danger" asp-validation-for="Price"></span>
+        </div>
+        <div class="mb-3">
+            <select asp-for="CategoryIds" class="form-select" multiple aria-label="Multiple select Categories">
+                <option disabled selected>Select Categories</option>
+                @foreach (Category category in ViewBag.Categories)
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            </select>
+            <span class="text-danger" asp-validation-for="@Model.CategoryIds"></span>
+        </div>
+        <div class="mb-3">
+            <select asp-for="TagIds" class="form-select" multiple aria-label="Multiple select Tags">
+                <option disabled selected>Select Tags</option>
+                @foreach (Tag tag in ViewBag.Tags)
+                {
+                    <option value="@tag.Id">@tag.Name</option>
+                }
+            </select>
+            <span class="text-danger" asp-validation-for="@Model.TagIds"></span>
+   
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>

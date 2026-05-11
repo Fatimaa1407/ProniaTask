@@ -1,0 +1,58 @@
+﻿@using ProniaTask.Areas.Admin.ViewModels
+@using ProniaTask.Areas.Admin.ViewModels.Product
+@using ProniaTask.Models
+
+
+@model CreateProductVM
+<div>
+    <h1 class="text-primary">Create Product</h1>
+    <form asp-controller="Product" asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" asp-for="Name">
+            <span class="text-danger" asp-validation-for="Name"></span>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <input type="text" class="form-control" id="description" asp-for="Description">
+            <span class="text-danger" asp-validation-for="Description"></span>
+        </div>
+        <div class="mb-3">
+            <label for="sku" class="form-label">SKU</label>
+            <input type="text" class="form-control" id="sku" asp-for="SKU">
+            <span class="text-danger" asp-validation-for="SKU"></span>
+        </div>
+        <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" class="form-control" id="price">
+            <span class="text-danger" asp-validation-for="Price"></span>
+        </div>
+        <div class="mb-3">
+            <label for="imgUrl" class="form-label">Select Image</label>
+            <input asp-for="@Model.ImageFile" type="file" class="form-control" id="imgUrl">
+            <span class="text-danger" asp-validation-for="@Model.ImageFile"></span>
+        </div>
+        <div class="mb-3">
+            <select asp-for="CategoryIds" class="form-select" multiple aria-label="Multiple select Categories">
+                <option disabled selected>Select Categories</option>
+                @foreach (var category in ViewBag.Categories)
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            </select>
+            <span class="text-danger" asp-validation-for="@Model.CategoryIds"></span>
+        </div>
+        <div class="mb-3">
+            <select asp-for="TagIds" class="form-select" multiple aria-label="Multiple select Tags">
+                <option disabled selected>Select Tags</option>
+                @foreach (var tag in ViewBag.Tags)
+                {
+                    <option value="@tag.Id">@tag.Name</option>
+                }
+            </select>
+            <span class="text-danger" asp-validation-for="@Model.TagIds"></span>
+   
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
